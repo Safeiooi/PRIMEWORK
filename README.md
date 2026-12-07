@@ -1,11 +1,62 @@
-<div align="center">
+# ภาษีชัด — เครื่องมือคำนวณภาษีไทย
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+เว็บแอปและโปรแกรม Windows สำหรับประมาณการภาษีไทย พร้อมคำอธิบายประเภทภาษี สูตรคำนวณ เงื่อนไขเบื้องต้น และแหล่งข้อมูลอ้างอิง
 
-  <h1>Built with AI Studio</h2>
+## ดาวน์โหลดสำหรับ Windows
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+ดาวน์โหลดไฟล์ **[ThaiTaxCalculator.exe รุ่นล่าสุด](https://github.com/Safeiooi/PRIMEWORK/releases/latest/download/ThaiTaxCalculator.exe)** จาก GitHub Releases แล้วเปิดไฟล์เพื่อเริ่มใช้งาน ไม่ต้องติดตั้ง Python
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+แอปเปิดหน้าเครื่องคำนวณในเบราว์เซอร์ และให้บริการเว็บจากเครื่องของผู้ใช้ผ่าน localhost ข้อมูลที่กรอกไม่ถูกส่งออกไปยังเซิร์ฟเวอร์ภายนอก
 
-</div>
+## ความสามารถ
+
+- ภาษาไทย อังกฤษ จีนตัวย่อ และญี่ปุ่น
+- เครื่องคำนวณภาษีเงินได้บุคคลธรรมดาจากเงินเดือน พร้อมค่าใช้จ่าย ค่าลดหย่อน และภาษีหัก ณ ที่จ่ายสะสม
+- เครื่องคำนวณตัวอย่างเงินได้มาตรา 40(3) แบบรับเป็นงวดตลอดชีพ รับเป็นงวดตามกำหนดเวลา หรือรับครั้งเดียว โดยรวมยอดรับในปีภาษี
+- เครื่องคำนวณภาษีหัก ณ ที่จ่ายตามประเภทรายจ่าย พร้อมตัวเลือกหักปกติ ออกภาษีให้ครั้งเดียว และออกภาษีให้ตลอดไป รวมสูตร gross-up
+- เครื่องคำนวณ VAT แบบถอดภาษีหรือรวมภาษี และเครื่องประมาณการภาษีเงินได้นิติบุคคล
+- คู่มือเงินได้บุคคลธรรมดาตามมาตรา 40 ทั้ง 8 ประเภทและลิงก์อ้างอิง
+
+## เปิดเว็บจากซอร์ส
+
+ใช้ Python 3 แล้วรันจากโฟลเดอร์โครงการ:
+
+```powershell
+python -m http.server 8000 --directory web
+```
+
+เปิด <http://127.0.0.1:8000> ในเบราว์เซอร์
+
+## สร้างไฟล์ `.exe`
+
+ต้องใช้ Python 3 และ PyInstaller:
+
+```powershell
+python -m pip install pyinstaller
+python -m PyInstaller --clean --noconfirm ThaiTaxCalculator.spec
+```
+
+ไฟล์ที่สร้างจะอยู่ที่ `dist\ThaiTaxCalculator.exe`
+
+## ตรวจสอบ
+
+ใช้ Node.js และ Python:
+
+```powershell
+node --test tests\*.test.js
+python app_launcher.py --smoke-test
+```
+
+## ข้อจำกัดและคำเตือน
+
+ผลคำนวณเป็นค่าประมาณ ไม่ใช่การยื่นแบบหรือคำแนะนำทางภาษี เครื่องมือครอบคลุมเฉพาะกรณีและสมมติฐานที่อธิบายไว้ในแต่ละหน้า ไม่ได้แทนการตรวจสัญญา ประเภทรายได้ สิทธิยกเว้น เพดานลดหย่อน หรือกฎเฉพาะของธุรกรรม อัตราและหลักเกณฑ์อาจเปลี่ยนตามปีภาษี ควรตรวจประกาศและแบบล่าสุดของกรมสรรพากร หรือปรึกษาผู้ทำบัญชีก่อนนำผลไปใช้จริง
+
+ข้อมูลบางหน้าอ้างอิงเอกสารภาษาอังกฤษของกรมสรรพากรซึ่งมีวันที่ปรับปรุงเก่า จึงใช้เพื่ออธิบายประเภทภาษีและตัวอย่าง ไม่ใช้ตัวเลขจากเอกสารเก่าเป็นการยืนยันอัตราปัจจุบัน ตัวอย่าง gross-up อ้างอิงรูปแบบการตกลงจ่ายจาก PEAK ไม่ใช่แหล่งกำหนดอัตราภาษี
+
+## แหล่งข้อมูล
+
+- [กรมสรรพากร: Personal Income Tax](https://www.rd.go.th/english/6045.html)
+- [กรมสรรพากร: Value Added Tax](https://www.rd.go.th/english/6043.html)
+- [กรมสรรพากร: Corporate Income Tax](https://www.rd.go.th/english/6044.html)
+- [กรมสรรพากร](https://www.rd.go.th/) — ประกาศและแบบภาษีล่าสุด
+- [PEAK: บันทึกค่าใช้จ่ายและภาษีหัก ณ ที่จ่าย (ออกให้ตลอดไป)](https://www.peakaccount.com/peak-manual/purchase-document/record-expenses-wht/withholding-tax-permanent-payment#gsc.tab=0)

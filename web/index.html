@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b32">
+  <meta name="description" content="เครื่องมือคำนวณภาษีไทย 4 ภาษา พร้อมคู่มือภาษีและแหล่งอ้างอิงกรมสรรพากร">
+  <title>ภาษีชัด — เครื่องมือคำนวณภาษีไทย</title>
+  <link rel="icon" href="assets/tax-hero.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="tax-engine.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ภาษีชัด หน้าหลัก" data-i18n-aria-label="brandHome">
+      <span class="brand-mark" aria-hidden="true">฿</span>
+      <span data-i18n="appName">ภาษีชัด</span>
+    </a>
+    <span class="topbar-note" data-i18n="topbarNote">เครื่องมือประมาณการภาษีไทย</span>
+    <a class="guide-quick-link" href="#tax-guide" data-i18n="guideLink">คู่มือภาษี</a>
+    <label class="language-control"><span data-i18n="languageLabel">ภาษา</span>
+      <select id="language-select" aria-label="Choose language" data-i18n-aria-label="languageSelectLabel">
+        <option value="th">ไทย</option>
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> <span data-i18n="heroEyebrow">คำนวณง่าย เข้าใจเงื่อนไข</span></p>
+        <h1><span data-i18n="heroTitleTop">เรื่องภาษี</span><br><span data-i18n="heroTitleBottom">ให้ชัดก่อนยื่น</span></h1>
+        <p class="hero-intro" data-i18n="heroIntro">รวมเครื่องมือคำนวณภาษีที่พบบ่อย พร้อมอธิบายว่าเป็นภาษีอะไร ใช้กับกรณีไหน และมีจุดใดที่ควรตรวจสอบก่อนยื่นจริง</p>
+        <a class="hero-cta" href="#calculators"><span data-i18n="heroCta">เริ่มคำนวณ</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <img src="assets/tax-hero.svg" alt="ภาพประกอบเอกสารภาษี เครื่องคิดเลข และเหรียญ" data-i18n-alt="heroImageAlt">
+        <div class="art-caption"><span class="art-caption-icon">✓</span> <span data-i18n="artCaption">คิดเป็นขั้นตอน เห็นที่มาของตัวเลข</span></div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>THAI</span><strong>TAX</strong><span>TOOLKIT</span></div>
+    </section>
+
+    <section class="calculator-section" id="calculators">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="chooseTool">เลือกเครื่องมือ</p>
+          <h2 data-i18n="calculatorTitle">คำนวณภาษีที่คุณต้องการ</h2>
+        </div>
+        <span class="tax-year">ภาษีบุคคล: ปีภาษี 2568</span>
+      </div>
+
+      <div class="calculator-layout">
+        <nav class="tool-nav" aria-label="ประเภทเครื่องคำนวณ" data-i18n-aria-label="toolsNavigation">
+          <button class="tool-tab active" type="button" data-tool="pit" aria-selected="true"><span class="tab-icon">฿</span><span><strong data-i18n="tabPit">ภาษีบุคคล</strong><small data-i18n="tabPitNote">เงินเดือนและค่าลดหย่อน</small></span><span class="tab-arrow">›</span></button>
+          <button class="tool-tab" type="button" data-tool="annuity" aria-selected="false"><span class="tab-icon">↻</span><span><strong data-i18n="tabAnnuity">เงินได้รายงวด/ครั้งเดียว</strong><small data-i18n="tabAnnuityNote">รายปี ตลอดชีพ หรือเงินก้อน</small></span><span class="tab-arrow">›</span></button>
+          <button class="tool-tab" type="button" data-tool="withholding" aria-selected="false"><span class="tab-icon">%</span><span><strong data-i18n="tabWithholding">หัก ณ ที่จ่าย</strong><small data-i18n="tabWithholdingNote">คำนวณจากประเภทรายจ่าย</small></span><span class="tab-arrow">›</span></button>
+          <button class="tool-tab" type="button" data-tool="vat" aria-selected="false"><span class="tab-icon">VAT</span><span><strong data-i18n="tabVat">ภาษีมูลค่าเพิ่ม</strong><small data-i18n="tabVatNote">ถอด VAT หรือรวม VAT</small></span><span class="tab-arrow">›</span></button>
+          <button class="tool-tab" type="button" data-tool="corporate" aria-selected="false"><span class="tab-icon">CIT</span><span><strong data-i18n="tabCorporate">ภาษีนิติบุคคล</strong><small data-i18n="tabCorporateNote">ประมาณการจากกำไรสุทธิ</small></span><span class="tab-arrow">›</span></button>
+        </nav>
+
+        <section class="calculator-card" aria-live="polite">
+          <div class="tool-panel" id="panel-pit">
+            <div class="panel-heading">
+              <div><p class="eyebrow" data-i18n="pitEyebrow">PERSONAL INCOME TAX</p><h3 data-i18n="pitTitle">ภาษีเงินได้บุคคลธรรมดา</h3></div>
+              <span class="panel-badge" data-i18n="pitBadge">มาตรา 40(1)</span>
+            </div>
+            <p class="panel-description" data-i18n="pitDescription">ประมาณการภาษีจากเงินเดือนทั้งปี หักค่าใช้จ่ายเงินเดือนและค่าลดหย่อนพื้นฐาน แล้วหักเครดิตภาษีที่จ่ายไว้แล้ว</p>
+            <form id="pit-form" class="form-grid">
+              <label class="field field-wide"><span data-i18n="pitSalaryLabel">เงินเดือน/ค่าจ้างรวมทั้งปี</span>
+                <span class="input-wrap"><input name="salary" type="number" min="0" step="1000" value="720000" required><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="otherAllowancesLabel">ค่าลดหย่อนอื่นที่ใช้ได้*</span>
+                <span class="input-wrap"><input name="allowances" type="number" min="0" step="1000" value="0"><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="withheldLabel">ภาษีหัก ณ ที่จ่ายสะสม</span>
+                <span class="input-wrap"><input name="withheld" type="number" min="0" step="1000" value="0"><span data-i18n="baht">บาท</span></span>
+              </label>
+              <div class="result-box field-wide" id="pit-result" role="status"></div>
+              <p class="field-hint field-wide" data-i18n="pitHint">* กรอกยอดลดหย่อนที่เข้าเงื่อนไขและคำนวณเพดานตามกฎหมายแล้ว เช่น คู่สมรส บุตร ประกัน หรือกองทุน ไม่รวมค่าลดหย่อนส่วนตัว 60,000 บาทที่ระบบใส่ให้</p>
+              <button class="primary-button field-wide" type="submit"><span data-i18n="pitButton">คำนวณภาษีบุคคล</span> <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="rule-details"><summary data-i18n="pitDetailsTitle">ภาษีนี้คืออะไร และเข้าเกณฑ์เมื่อไร?</summary><div><p data-i18n="pitDetailsWho">เป็นภาษีจากเงินได้ของบุคคลธรรมดา เงินเดือนเป็นเงินได้พึงประเมินประเภทที่ 1 (มาตรา 40(1)) แบบจำลองนี้หักค่าใช้จ่ายเงินเดือน 50% ไม่เกิน 100,000 บาท และค่าลดหย่อนส่วนตัว 60,000 บาท ก่อนคิดอัตราก้าวหน้า</p><p data-i18n="pitDetailsRates">ขั้นอัตราที่ใช้: 0–150,000 บาท ยกเว้น; 150,001–300,000 บาท 5%; 300,001–500,000 บาท 10%; 500,001–750,000 บาท 15%; 750,001–1,000,000 บาท 20%; 1,000,001–2,000,000 บาท 25%; 2,000,001–5,000,000 บาท 30%; ส่วนเกิน 5,000,000 บาท 35%</p><p data-i18n="pitDetailsScope">เครื่องมือนี้ครอบคลุมเฉพาะเงินเดือน/ค่าจ้าง ไม่ครอบคลุมรายได้หลายประเภท เงินได้ต่างประเทศ การเลือกแยกคำนวณ หรือวิธีภาษีขั้นต่ำ 0.5% จึงควรตรวจสิทธิและแบบ ภ.ง.ด.90/91 ก่อนยื่น</p></div></details>
+          </div>
+
+          <div class="tool-panel" id="panel-annuity" hidden>
+            <div class="panel-heading">
+              <div><p class="eyebrow" data-i18n="annuityEyebrow">ANNUITY &amp; OTHER RIGHTS — SECTION 40(3)</p><h3 data-i18n="annuityTitle">เงินได้รายปี รายงวด หรือครั้งเดียว</h3></div>
+              <span class="panel-badge" data-i18n="annuityBadge">คิดจากยอดที่ได้รับปีนี้</span>
+            </div>
+            <p class="panel-description" data-i18n="annuityDescription">ใช้กับเงินได้บางประเภท เช่น ค่าสิทธิ/ลิขสิทธิ์ หรือเงินรายปีตามพินัยกรรม นิติกรรม หรือคำพิพากษา เลือกรูปแบบรับเงินเพื่อรวมยอดที่ได้รับจริงในปีภาษี</p>
+            <form id="annuity-form" class="form-grid">
+              <label class="field field-wide"><span data-i18n="paymentModeLabel">รูปแบบการรับเงิน</span>
+                <select name="mode">
+                  <option value="lifetime" data-i18n="paymentLifetime">รับเป็นงวดตลอดชีพ/รายปี</option>
+                  <option value="term" data-i18n="paymentTerm">รับเป็นงวดตามกำหนดเวลา</option>
+                  <option value="single" data-i18n="paymentSingle">รับเงินครั้งเดียว</option>
+                </select>
+              </label>
+              <label class="field"><span data-i18n="paymentAmountLabel">ยอดเงินต่อครั้ง</span>
+                <span class="input-wrap"><input name="payment" type="number" min="0" step="1" value="10000" required><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="paymentCountLabel">จำนวนครั้งที่รับในปีภาษีนี้</span>
+                <span class="input-wrap"><input name="payments" type="number" min="1" max="366" step="1" value="12" required><span data-i18n="times">ครั้ง</span></span>
+              </label>
+              <label class="field"><span data-i18n="incomeDeductionsLabel">ค่าใช้จ่าย/ค่าลดหย่อนอื่นที่เข้าเกณฑ์*</span>
+                <span class="input-wrap"><input name="deductions" type="number" min="0" step="1000" value="0"><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="withheldLabel">ภาษีหัก ณ ที่จ่ายสะสม</span>
+                <span class="input-wrap"><input name="withheld" type="number" min="0" step="1000" value="0"><span data-i18n="baht">บาท</span></span>
+              </label>
+              <div class="result-box field-wide" id="annuity-result" role="status"></div>
+              <p class="field-hint field-wide" data-i18n="annuityHint">* ค่าลดหย่อนส่วนตัว 60,000 บาทถูกใส่ให้อัตโนมัติแล้ว กรอกเฉพาะค่าใช้จ่ายและสิทธิอื่นที่ตรวจสอบเพดานแล้ว กรณีเงินบำเหน็จ/เงินออกจากงาน เงินกองทุนสำรองเลี้ยงชีพ เงินประกัน หรือเงินก้อนที่มีกฎเฉพาะ ต้องใช้วิธีคำนวณของกรณีนั้น ไม่ควรใช้เครื่องมือนี้แทน</p>
+              <button class="primary-button field-wide" type="submit"><span data-i18n="annuityButton">คำนวณภาษีเงินได้รายปี</span> <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="rule-details"><summary data-i18n="annuityDetailsTitle">เงินได้ชนิดใด และจ่ายตลอดชีพ/งวด/ครั้งเดียวต่างกันอย่างไร?</summary><div><p data-i18n="annuityDetailsWho">กรมสรรพากรจัดเงินได้จาก goodwill, ลิขสิทธิ์, franchise, สิทธิ และเงินรายปีตามพินัยกรรม/นิติกรรม/คำพิพากษาไว้ในประเภท 40(3) รูปแบบรับเงินไม่ได้เป็นตัวตัดสินประเภทภาษี ต้องดูที่มาทางกฎหมายของเงินได้ด้วย</p><p data-i18n="annuityDetailsHow">ระบบรวมเฉพาะจำนวนครั้งและยอดที่ได้รับในปีภาษีที่เลือก แล้วคำนวณภาษีแบบประมาณการ รวมทางเลือกภาษีขั้นต่ำ 0.5% เมื่อยอดเงินได้ที่เข้าเกณฑ์เกิน 60,000 บาทตามหลักเกณฑ์ที่แสดงในเอกสารกรมสรรพากร ข้อยกเว้นและการเลือกเสียภาษีแยกต่างหากยังต้องตรวจสอบ</p><p data-i18n="annuityDetailsExclusion">เงินชดเชยออกจากงาน/เงินบำเหน็จ เงินสะสมกองทุน และเงินประกันมีหลักเกณฑ์พิเศษ ไม่ใช่เงินรายปีประเภท 40(3) โดยอัตโนมัติ</p></div></details>
+          </div>
+
+          <div class="tool-panel" id="panel-withholding" hidden>
+            <div class="panel-heading">
+              <div><p class="eyebrow" data-i18n="withholdingEyebrow">WITHHOLDING TAX</p><h3 data-i18n="withholdingTitle">ภาษีหัก ณ ที่จ่าย</h3></div>
+              <span class="panel-badge" data-i18n="withholdingBadge">ตามประเภทรายจ่าย</span>
+            </div>
+            <p class="panel-description" data-i18n="withholdingDescription">ประมาณการยอดที่ผู้จ่ายหักไว้เมื่อจ่ายเงินได้ โดยเลือกตัวอย่างอัตราที่พบบ่อย หรือกรอกอัตราที่ตรวจสอบแล้ว</p>
+            <form id="withholding-form" class="form-grid">
+              <label class="field field-wide"><span data-i18n="withholdingKindLabel">ประเภทรายจ่าย</span>
+                <select name="kind">
+                  <option value="service" data-i18n="rateService">ค่าบริการ/วิชาชีพ — ตัวอย่าง 3%</option>
+                  <option value="rent" data-i18n="rateRent">ค่าเช่า — ตัวอย่าง 5%</option>
+                  <option value="advertising" data-i18n="rateAdvertising">ค่าโฆษณา — ตัวอย่าง 2%</option>
+                  <option value="shipRental" data-i18n="rateShip">ค่าเช่าเรือ — ตัวอย่าง 1%</option>
+                  <option value="dividend" data-i18n="rateDividend">เงินปันผล — ตัวอย่าง 10%</option>
+                  <option value="custom" data-i18n="rateCustom">กำหนดอัตราเอง</option>
+                </select>
+              </label>
+              <label class="field field-wide"><span data-i18n="withholdingTreatmentLabel">เงื่อนไขการหักภาษี</span>
+                <select name="treatment">
+                  <option value="deduct" data-i18n="whtDeduct">หัก ณ ที่จ่ายตามปกติ</option>
+                  <option value="once" data-i18n="whtPayOnce">ออกภาษีให้ครั้งเดียว</option>
+                  <option value="permanent" data-i18n="whtPayPermanent">ออกภาษีให้ตลอดไป</option>
+                </select>
+              </label>
+              <label class="field"><span data-i18n="withholdingBaseAmount">ค่าบริการ/ยอดตั้งต้น</span>
+                <span class="input-wrap"><input name="amount" type="number" min="0" step="100" value="10000" required><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="withholdingRateLabel">อัตราหัก</span>
+                <span class="input-wrap"><input name="rate" type="number" min="0" max="100" step="0.01" value="3" required><span>%</span></span>
+              </label>
+              <p class="field-hint field-wide validation-error" id="withholding-error" role="alert" hidden></p>
+              <div class="result-box field-wide" id="withholding-result" role="status"></div>
+              <p class="field-hint field-wide" data-i18n="withholdingHint">อัตราเป็นเพียงตัวอย่างทั่วไป ไม่ใช่ข้อสรุปว่าใช้ได้ทุกกรณี อาจต่างกันตามสถานะผู้จ่าย/ผู้รับ ประเภทเงินได้ ถิ่นที่อยู่ อนุสัญญาภาษีซ้อน และประกาศที่มีผลในวันจ่าย</p>
+              <button class="primary-button field-wide" type="submit"><span data-i18n="withholdingButton">คำนวณยอดหัก</span> <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="rule-details" open><summary data-i18n="withholdingFormulaTitle">สูตรการคำนวณเมื่อออกภาษีแทน</summary><div>
+              <p data-i18n="withholdingFormulaIntro">ให้ B เป็นยอดตั้งต้น และ r เป็นอัตราหัก ณ ที่จ่ายหารด้วย 100</p>
+              <p data-i18n="withholdingFormulaDeduct">หักปกติ: ฐานภาษี = B; ภาษี = B × r; ผู้รับสุทธิ = B − ภาษี</p>
+              <p data-i18n="withholdingFormulaOnce">ออกให้ครั้งเดียว: ฐานภาษี = B × (1 + r); ภาษี = ฐานภาษี × r; ผู้รับสุทธิ = ฐานภาษี − ภาษี</p>
+              <p data-i18n="withholdingFormulaPermanent">ออกให้ตลอดไป: ฐานภาษี = B ÷ (1 − r); ภาษี = ฐานภาษี × r; ผู้รับสุทธิ = B (เมื่อ r &lt; 1)</p>
+              <p data-i18n="withholdingFormulaExample">ตัวอย่าง B = 10,000 บาท, อัตรา 3%: ปกติหัก 300 บาท; ออกให้ครั้งเดียว ฐาน 10,300 หัก 309 รับสุทธิ 9,991; ออกให้ตลอดไป ฐาน 10,309.28 หัก 309.28 รับสุทธิ 10,000 บาท</p>
+              <p data-i18n="withholdingFormulaCaveat">สูตร gross-up เป็นตัวอย่างการคำนวณตามรูปแบบข้อตกลง ไม่ได้กำหนดว่าอัตราหรือวิธีนี้ใช้ได้กับเงินได้ทุกประเภท ต้องตรวจสัญญาและหลักเกณฑ์กรมสรรพากร</p>
+              <p data-i18n="withholdingFormulaAccounting">หากสัญญาระบุว่าผู้จ่ายออกภาษีแทนให้ คู่มือ PEAK ระบุว่าสามารถบันทึกเป็นค่าใช้จ่ายตามผังบัญชีปกติได้ ควรตรวจการหักเป็นรายจ่ายทางภาษีกับผู้ทำบัญชี</p>
+              <a href="https://www.peakaccount.com/peak-manual/purchase-document/record-expenses-wht/withholding-tax-permanent-payment#gsc.tab=0" target="_blank" rel="noopener noreferrer" data-i18n="withholdingPeakSource">ตัวอย่างสูตรจากคู่มือ PEAK: ออกหัก ณ ที่จ่ายแทนให้</a>
+            </div></details>
+            <details class="rule-details"><summary data-i18n="withholdingDetailsTitle">ภาษีนี้คืออะไร และใครมีหน้าที่หัก?</summary><div><p data-i18n="withholdingDetailsWho">เป็นการหักภาษีล่วงหน้าจากเงินได้บางประเภท ณ เวลาจ่าย ผู้จ่ายที่กฎหมายกำหนดมีหน้าที่หัก นำส่ง และออกหนังสือรับรอง ผู้รับเงินนำยอดดังกล่าวไปใช้เป็นเครดิตภาษีได้ตามเงื่อนไข</p><p data-i18n="withholdingDetailsRates">ค่าบริการ/วิชาชีพ 3%, ค่าเช่า 5%, ค่าโฆษณา 2%, ค่าเช่าเรือ 1% และเงินปันผล 10% เป็นอัตราตัวอย่างจากหน้าความรู้ของกรมสรรพากร ไม่ครอบคลุมข้อยกเว้นและมาตรการชั่วคราว</p></div></details>
+          </div>
+
+          <div class="tool-panel" id="panel-vat" hidden>
+            <div class="panel-heading">
+              <div><p class="eyebrow" data-i18n="vatEyebrow">VALUE ADDED TAX</p><h3 data-i18n="vatTitle">ภาษีมูลค่าเพิ่ม (VAT)</h3></div>
+              <span class="panel-badge" data-i18n="vatBadge">ตรวจอัตราตามวันที่</span>
+            </div>
+            <p class="panel-description" data-i18n="vatDescription">คำนวณแยก VAT ออกจากราคาสินค้าหรือบริการ หรือหายอดรวมเมื่อบวก VAT</p>
+            <form id="vat-form" class="form-grid">
+              <label class="field field-wide"><span data-i18n="vatAmount">จำนวนเงิน</span>
+                <span class="input-wrap"><input name="amount" type="number" min="0" step="1" value="1070" required><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="vatRate">อัตรา VAT ที่ใช้</span>
+                <span class="input-wrap"><input name="rate" type="number" min="0" max="100" step="0.01" value="7" required><span>%</span></span>
+              </label>
+              <label class="field"><span data-i18n="vatMode">วิธีคำนวณ</span>
+                <select name="mode"><option value="inclusive" data-i18n="vatIncluded">ราคานี้รวม VAT แล้ว</option><option value="exclusive" data-i18n="vatExcluded">บวก VAT เพิ่มจากราคานี้</option></select>
+              </label>
+              <div class="result-box field-wide" id="vat-result" role="status"></div>
+              <p class="field-hint field-wide" data-i18n="vatHint">อัตรา 7% เป็นค่าเริ่มต้นเพื่อคำนวณเท่านั้น ต้องตรวจสอบอัตราที่มีผล ณ วันที่เกิดรายการ ผู้ประกอบการที่เข้าเกณฑ์จดทะเบียน (โดยทั่วไปเมื่อรายรับกิจการเกิน 1.8 ล้านบาทต่อปี) มีหน้าที่ตรวจสอบข้อกำหนด/ข้อยกเว้นกับกรมสรรพากร</p>
+              <button class="primary-button field-wide" type="submit"><span data-i18n="vatButton">คำนวณ VAT</span> <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="rule-details"><summary data-i18n="vatDetailsTitle">ภาษีนี้คืออะไร และใครเข้าเกณฑ์?</summary><div><p data-i18n="vatDetailsWho">VAT เป็นภาษีทางอ้อมจากการขายสินค้า ให้บริการ หรือนำเข้า ผู้ประกอบการที่มีรายรับเกินเกณฑ์จดทะเบียนทั่วไปต้องพิจารณาจดทะเบียนและยื่นแบบ ภ.พ.30 เว้นแต่กิจการ/รายรับเข้าข้อยกเว้นตามกฎหมาย</p><p data-i18n="vatDetailsRate">อัตราและเกณฑ์อาจเปลี่ยนตามพระราชกฤษฎีกาและลักษณะกิจการ โปรดยืนยันกับกรมสรรพากรก่อนใช้กับธุรกรรมจริง</p></div></details>
+          </div>
+
+          <div class="tool-panel" id="panel-corporate" hidden>
+            <div class="panel-heading">
+              <div><p class="eyebrow" data-i18n="corporateEyebrow">CORPORATE INCOME TAX</p><h3 data-i18n="corporateTitle">ภาษีเงินได้นิติบุคคล</h3></div>
+              <span class="panel-badge" data-i18n="corporateBadge">ประมาณการกำไรสุทธิ</span>
+            </div>
+            <p class="panel-description" data-i18n="corporateDescription">ประมาณการจากรายได้ หักรายจ่ายที่หักได้ทางภาษี แล้วคำนวณด้วยอัตราที่เลือก (ค่าเริ่มต้น 20%)</p>
+            <form id="corporate-form" class="form-grid">
+              <label class="field"><span data-i18n="corporateRevenue">รายได้ทั้งรอบบัญชี</span>
+                <span class="input-wrap"><input name="revenue" type="number" min="0" step="1000" value="3000000" required><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field"><span data-i18n="corporateExpenses">รายจ่ายที่หักได้ทางภาษี</span>
+                <span class="input-wrap"><input name="expenses" type="number" min="0" step="1000" value="2200000" required><span data-i18n="baht">บาท</span></span>
+              </label>
+              <label class="field field-wide"><span data-i18n="corporateRate">อัตราภาษีที่ใช้</span>
+                <span class="input-wrap"><input name="rate" type="number" min="0" max="100" step="0.01" value="20" required><span>%</span></span>
+              </label>
+              <div class="result-box field-wide" id="corporate-result" role="status"></div>
+              <p class="field-hint field-wide" data-i18n="corporateHint">ค่าเริ่มต้น 20% เป็นเพียงค่าประมาณ ปรับอัตราให้ตรงประกาศที่มีผลกับรอบบัญชีของคุณ ไม่รวมอัตรา SME/กิจการส่งเสริม/กิจการเฉพาะ ผลกำไรทางบัญชีอาจไม่เท่ากับกำไรสุทธิทางภาษี และไม่รวมภาษีครึ่งรอบ (ภ.ง.ด.51)</p>
+              <button class="primary-button field-wide" type="submit"><span data-i18n="corporateButton">คำนวณภาษีนิติบุคคล</span> <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="rule-details"><summary data-i18n="corporateDetailsTitle">ภาษีนี้คืออะไร และใครเข้าเกณฑ์?</summary><div><p data-i18n="corporateDetailsWho">เป็นภาษีทางตรงจากกำไรสุทธิของบริษัทหรือห้างหุ้นส่วนนิติบุคคลที่เข้าเกณฑ์ โดยทั่วไปคำนวณจากรายได้และรายจ่ายตามหลักเกณฑ์ประมวลรัษฎากรและยื่นแบบ ภ.ง.ด.50</p><p data-i18n="corporateDetailsSme">ผู้มีสิทธิใช้อัตรา SME และกิจการที่มีกฎเฉพาะต้องตรวจเงื่อนไขทุนชำระแล้ว รายได้ และประเภทกิจการกับกรมสรรพากร</p></div></details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="guide-section" id="tax-guide">
+      <div class="guide-heading">
+        <p class="eyebrow" data-i18n="guideEyebrow">TAX GUIDE</p>
+        <h2 data-i18n="guideTitle">คู่มือภาษีไทย: รู้ประเภทเงินได้ก่อนคำนวณ</h2>
+        <p data-i18n="guideIntro">สรุปความหมาย ภาษีที่เกี่ยวข้อง และเงื่อนไขเบื้องต้น ใช้ประกอบการศึกษา ไม่แทนการตรวจประกาศและแบบภาษีล่าสุดของกรมสรรพากร</p>
+      </div>
+      <div class="guide-block">
+        <h3 data-i18n="guideIncomeTitle">เงินได้บุคคลธรรมดา 8 ประเภท (มาตรา 40)</h3>
+        <div class="guide-card-grid" id="guide-income-types"></div>
+      </div>
+      <div class="guide-block">
+        <h3 data-i18n="guidePaymentTitle">รูปแบบการรับเงิน: งวด ตลอดชีพ หรือครั้งเดียว</h3>
+        <p class="guide-block-intro" data-i18n="guidePaymentIntro">ระยะเวลาการจ่ายเป็นข้อมูลช่วยหายอดที่รับในปีภาษี แต่ไม่ได้กำหนดประเภทภาษีด้วยตัวเอง ต้องจำแนกจากสัญญาและที่มาของเงินได้</p>
+        <div class="guide-card-grid guide-card-grid-3" id="guide-payment-modes"></div>
+      </div>
+      <div class="guide-block">
+        <h3 data-i18n="guideTaxTitle">ภาษีที่พบได้บ่อย</h3>
+        <div class="guide-card-grid guide-card-grid-2" id="guide-tax-types"></div>
+      </div>
+      <div class="guide-note"><strong data-i18n="guideNoteTitle">ภาษีอื่นและข้อควรตรวจสอบ</strong><span data-i18n="guideNoteText">ธุรกิจบางประเภทอาจเกี่ยวข้องกับภาษีธุรกิจเฉพาะ ภาษีสรรพสามิต อากรแสตมป์ หรือภาษีที่ดินและสิ่งปลูกสร้าง เครื่องมือนี้ยังไม่คำนวณภาษีเหล่านั้น ให้ตรวจจากลักษณะกิจการ ทรัพย์สิน และธุรกรรมกับกรมสรรพากรหรือหน่วยงานที่รับผิดชอบ</span></div>
+    </section>
+
+    <section class="sources-section">
+      <div>
+        <p class="eyebrow" data-i18n="sourceEyebrow">ตรวจสอบก่อนยื่นจริง</p>
+        <h2 data-i18n="sourceTitle">ยึดข้อมูลจากกรมสรรพากร</h2>
+        <p data-i18n="sourceBlurb">ตัวช่วยนี้ใช้เพื่อประมาณการและทำความเข้าใจ ไม่จัดเก็บข้อมูลและไม่ส่งข้อมูลออกจากเครื่อง</p>
+      </div>
+      <div class="source-links">
+        <a href="https://www.rd.go.th/english/6045.html" target="_blank" rel="noopener noreferrer"><span data-i18n="sourcePit">บุคคลธรรมดาและภาษีหัก ณ ที่จ่าย</span><b>↗</b></a>
+        <a href="https://www.rd.go.th/english/6043.html" target="_blank" rel="noopener noreferrer"><span data-i18n="sourceVat">VAT: เกณฑ์จดทะเบียนและอัตราทั่วไป</span><b>↗</b></a>
+        <a href="https://www.rd.go.th/english/6044.html" target="_blank" rel="noopener noreferrer"><span data-i18n="sourceCit">ภาษีเงินได้นิติบุคคล</span><b>↗</b></a>
+        <a href="https://www.rd.go.th/" target="_blank" rel="noopener noreferrer"><span data-i18n="sourceRd">เว็บไซต์กรมสรรพากร (ตรวจประกาศล่าสุด)</span><b>↗</b></a>
+      </div>
+      <p class="source-caveat" data-i18n="sourceCaveat">หมายเหตุแหล่งข้อมูล: หน้า PIT ภาษาอังกฤษระบุวันที่ปรับปรุง 21 มี.ค. 2024 และตารางบางส่วนเป็นปี 2013–2014; หน้า CIT ระบุอัตราบางรายการเป็นรอบบัญชีปี 2015 และปรับปรุงปี 2020 จึงใช้สองหน้านี้อธิบายประเภทภาษี/ตัวอย่างเท่านั้น ไม่ถือเป็นอัตราปัจจุบัน ค่าลดหย่อนบุคคลเป็นประมาณการปีภาษี 2568 ส่วน VAT, หัก ณ ที่จ่าย และภาษีนิติบุคคลต้องยืนยันประกาศ/สิทธิที่ใช้จริงกับกรมสรรพากร</p>
+    </section>
+  </main>
+
+  <footer><span data-i18n="appName">ภาษีชัด</span><span data-i18n="footerNote">คำนวณบนอุปกรณ์ของคุณ · ไม่ใช่คำแนะนำทางภาษี</span></footer>
+</body>
+</html>

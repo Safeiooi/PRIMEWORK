@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 390" role="img" aria-labelledby="title desc">
+  <title id="title">ภาษีชัด</title>
+  <desc id="desc">เอกสารภาษีและเครื่องคิดเลขบนโต๊ะทำงานสีเขียว</desc>
+  <defs>
+    <linearGradient id="desk" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b6960"/>
+      <stop offset="1" stop-color="#2f9180"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fffef8"/>
+      <stop offset="1" stop-color="#e6eee6"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="13" stdDeviation="13" flood-color="#062b28" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <ellipse cx="273" cy="324" rx="211" ry="33" fill="#062c29" opacity=".19"/>
+  <path d="M37 180 272 50l216 123-240 139z" fill="url(#desk)"/>
+  <path d="m248 312 240-139v24L248 338z" fill="#195c55"/>
+  <g filter="url(#shadow)" transform="rotate(-8 213 169)">
+    <rect x="95" y="46" width="207" height="253" rx="10" fill="url(#paper)"/>
+    <rect x="117" y="69" width="76" height="13" rx="5" fill="#176d61"/>
+    <text x="117" y="101" fill="#18383a" font-family="sans-serif" font-size="12" font-weight="700">TAX SUMMARY</text>
+    <rect x="117" y="117" width="163" height="1" fill="#d9e3da"/>
+    <text x="117" y="143" fill="#84918a" font-family="sans-serif" font-size="9">INCOME</text>
+    <text x="279" y="143" fill="#1c4240" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">720,000</text>
+    <rect x="117" y="154" width="163" height="1" fill="#e2e8e1"/>
+    <text x="117" y="179" fill="#84918a" font-family="sans-serif" font-size="9">ALLOWANCES</text>
+    <text x="279" y="179" fill="#1c4240" text-anchor="end" font-family="sans-serif" font-size="11" font-weight="700">160,000</text>
+    <rect x="117" y="190" width="163" height="1" fill="#e2e8e1"/>
+    <text x="117" y="215" fill="#84918a" font-family="sans-serif" font-size="9">EST. TAX</text>
+    <text x="279" y="215" fill="#0c7769" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700">62,000</text>
+    <rect x="117" y="232" width="151" height="6" rx="3" fill="#e0e9e1"/>
+    <rect x="117" y="232" width="104" height="6" rx="3" fill="#4aab8f"/>
+    <circle cx="266" cy="272" r="13" fill="#d8eee0"/>
+    <path d="m260 272 4 4 8-9" fill="none" stroke="#1b866e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+  </g>
+  <g filter="url(#shadow)" transform="rotate(10 373 221)">
+    <rect x="310" y="110" width="123" height="190" rx="15" fill="#18383b"/>
+    <rect x="321" y="123" width="101" height="42" rx="6" fill="#cfe4d2"/>
+    <text x="411" y="150" fill="#155d51" text-anchor="end" font-family="sans-serif" font-size="19" font-weight="700">42,500</text>
+    <g fill="#e3eee1">
+      <circle cx="335" cy="188" r="8"/><circle cx="371" cy="188" r="8"/><circle cx="407" cy="188" r="8"/>
+      <circle cx="335" cy="222" r="8"/><circle cx="371" cy="222" r="8"/><circle cx="407" cy="222" r="8"/>
+      <circle cx="335" cy="256" r="8"/><circle cx="371" cy="256" r="8"/>
+    </g>
+    <rect x="399" y="247" width="17" height="30" rx="8" fill="#78c6a4"/>
+  </g>
+  <g transform="translate(359 74)">
+    <circle cx="30" cy="30" r="28" fill="#f1c96e"/>
+    <circle cx="30" cy="30" r="22" fill="none" stroke="#d7a747" stroke-width="2"/>
+    <text x="30" y="37" fill="#906c24" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700">฿</text>
+  </g>
+  <path d="m72 264 11-7 12 7-12 7z" fill="#a5dabb" opacity=".7"/>
+  <path d="m62 281 8-5 8 5-8 5z" fill="#a5dabb" opacity=".46"/>
+</svg>
